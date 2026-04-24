@@ -18,12 +18,43 @@ struct Tile: Identifiable, Codable {
 }
 
 struct Board: Codable {
-    let grid = 3
-    let totalTiles = 9
+    static let grid = 3
+    static let totalTiles = 9
     
     var tiles: [Tile]
     
     init(tiles: [Tile]) {
         self.tiles = tiles
     }
+    
+    var isSolved: Bool {
+        tiles.enumerated().allSatisfy { index, tile in
+            tile.originalIndex == index
+        }
+    }
+    
+    mutating func newGame() -> Board {
+        let boardTiles = Board(tiles: [])
+        if tiles.count > 0 {
+            var order = Array(0..<tiles.count)
+            repeat {
+                order.shuffle()
+            } while order.enumerated().contains(where: { index, val in
+                index == val
+            })
+
+            let tiles = order.map { Tile(originalIndex: $0) }
+            
+            return Board(tiles: tiles)
+        }
+        return boardTiles
+    }
+    
+    mutating func swap(tile: UUID, with targetTile: UUID) {
+        guard let tile = tiles.firstIndex(where: {$0.id == tile}),
+              let target = tiles.firstIndex(where: {$0.id == targetTile}) else { return }
+        
+        tiles.swapAt(tile, target)
+    }
+    
 }
