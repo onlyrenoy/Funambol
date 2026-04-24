@@ -16,3 +16,14 @@ struct Tile: Identifiable, Codable {
         self.originalIndex = originalIndex
     }
 }
+
+struct Board: Codable {
+    let grid = 3
+    let totalTiles = 9
+    
+    var tiles: [Tile]
+    
+    init(tiles: [Tile]) {
+        self.tiles = tiles
+    }
+}
