@@ -33,21 +33,9 @@ struct Board: Codable {
         }
     }
     
-    func newGame() -> Board {
-        let boardTiles = Board(tiles: [])
-        if tiles.count > 0 {
-            var order = Array(0..<tiles.count)
-            repeat {
-                order.shuffle()
-            } while order.enumerated().contains(where: { index, val in
-                index == val
-            })
-
-            let tiles = order.map { Tile(originalIndex: $0) }
-            
-            return Board(tiles: tiles)
-        }
-        return boardTiles
+    static func newGame() -> Board {
+        let tiles = shuffledOrder().map { Tile(originalIndex: $0) }
+        return Board(tiles: tiles)
     }
     
     mutating func swap(tile: UUID, with targetTile: UUID) -> Bool {
@@ -56,6 +44,18 @@ struct Board: Codable {
         
         tiles.swapAt(tile, target)
         return true
+    }
+    
+    private static func shuffledOrder() -> [Int] {
+        var order = Array(0..<totalTiles)
+
+        repeat {
+            order.shuffle()
+        } while order.enumerated().contains(where: { index, value in
+            index == value
+        })
+
+        return order
     }
     
 }

@@ -11,7 +11,7 @@ import SwiftUI
 struct FunambolApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainScreen(viewModel: PuzzleViewModel())
         }
     }
 }
