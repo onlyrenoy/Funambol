@@ -82,19 +82,7 @@ struct MainScreen: View {
 }
 
 #Preview {
-    
-    let tiles = [Tile(originalIndex: 0),
-                 Tile(originalIndex: 1),
-                 Tile(originalIndex: 2),
-                 Tile(originalIndex: 3),
-                 Tile(originalIndex: 4),
-                 Tile(originalIndex: 5),
-                 Tile(originalIndex: 6),
-                 Tile(originalIndex: 7),
-                 Tile(originalIndex: 8),]
-    
-    MainScreen(viewModel: PuzzleViewModel(board: Board(tiles: tiles),
-                                          imageLoader: BaseImageLoader()))
+    MainScreen(viewModel: PuzzleViewModel())
 }
 
 private struct LayoutMetrics {

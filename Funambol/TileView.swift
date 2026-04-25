@@ -15,7 +15,7 @@ struct BoardView: View {
     
     var body: some View {
         let tileSide = boardSide / CGFloat(Board.grid)
-        let colums = Array(repeating: GridItem(.fixed(tileSide)),
+        let colums = Array(repeating: GridItem(.fixed(tileSide), spacing: 0),
                            count: Board.grid)
         
         LazyVGrid(columns: colums, spacing: 0) {
