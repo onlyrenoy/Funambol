@@ -33,13 +33,21 @@ struct MainScreen: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.horizontal, layout.horizontalPadding)
                 .padding(.vertical, layout.verticalPadding)
+
+                restartButton(boardSide: layout.boardSide)
                 
-                if viewModel.isPuzzleComplete {
-                    restartButton(boardSide: layout.boardSide)
-                }
             }
             .task {
                 await viewModel.loadImage()
+            }
+            .alert("Completed", isPresented: $viewModel.isPuzzleComplete) {
+                Button("Shuffle again") {
+                    viewModel.restartGame()
+                }
+
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("You completed the puzzle.")
             }
             .ignoresSafeArea()
         }
