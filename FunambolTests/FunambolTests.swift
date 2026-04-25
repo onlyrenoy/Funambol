@@ -20,7 +20,7 @@ final class FunambolTests: XCTestCase {
     }
     
     func testBoardHasNineTilesNotSolved() {
-        let board = Board(tiles: tiles).newGame()
+        let board = Board.newGame()
         
         XCTAssertEqual(board.tiles.count, 9)
         XCTAssertFalse(board.isSolved)
@@ -29,7 +29,7 @@ final class FunambolTests: XCTestCase {
     
     
     func testBoardHasNineTilesIsSolved() {
-        var board = Board(tiles: tiles).newGame()
+        var board = Board.newGame()
         
         board.tiles = tiles
         
@@ -38,7 +38,7 @@ final class FunambolTests: XCTestCase {
     }
     
     func testSwapTwoTiles() {
-        var board = Board(tiles: tiles).newGame()
+        var board = Board.newGame()
         
         let sourceTile = board.tiles[0].id
         let targerTile = board.tiles[8].id
