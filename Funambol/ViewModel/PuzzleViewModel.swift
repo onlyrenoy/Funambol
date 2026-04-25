@@ -46,6 +46,12 @@ final class PuzzleViewModel {
         do {
             let result = try await imageLoader.loadImage()
             state = .content(result.image)
+        } catch ImageErrors.requestFailed {
+            if let fallbackImage = UIImage(named: "fallback") {
+                state = .content(fallbackImage)
+            } else {
+                state = .error(.requestFailed)
+            }
         } catch let error as ImageErrors {
             state = .error(error)
         } catch {
