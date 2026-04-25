@@ -39,11 +39,18 @@ struct Board: Codable {
     }
     
     mutating func swap(tile: UUID, with targetTile: UUID) -> Bool {
-        guard let tile = tiles.firstIndex(where: {$0.id == tile}),
-              let target = tiles.firstIndex(where: {$0.id == targetTile}) else { return false }
+        guard tile != targetTile,
+              let tile = tiles.firstIndex(where: {$0.id == tile}),
+              let target = tiles.firstIndex(where: {$0.id == targetTile}),
+                !isCorrectTilePosition(at: tile),
+                !isCorrectTilePosition(at: target) else { return false }
         
         tiles.swapAt(tile, target)
         return true
+    }
+    
+    func isCorrectTilePosition(at index: Int) -> Bool {
+        tiles[index].originalIndex == index
     }
     
     private static func shuffledOrder() -> [Int] {

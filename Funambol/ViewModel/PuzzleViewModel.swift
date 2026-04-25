@@ -33,6 +33,8 @@ final class PuzzleViewModel {
     
     var state: ViewState = .idle
     
+    var isPuzzleComplete = false
+    
     init(board: Board = .newGame(), imageLoader: ImageLoader = BaseImageLoader()) {
         self.board = board
         self.imageLoader = imageLoader
@@ -51,24 +53,12 @@ final class PuzzleViewModel {
     
     func swapTile(source: UUID, target: UUID) {
         guard board.swap(tile: source, with: target) else { return }
+        
+        self.isPuzzleComplete = board.isSolved
     }
     
     func restartGame() {
         self.board = .newGame()
+        self.isPuzzleComplete = false
     }
-    //le funcs
-    /*
-     show board?
-     selectTile
-     
-     Swap
-     completed puzzle
-     loadImage
-        da service?
-      
-     outside of tiles Action:
-     startNew Game
-     Reset?
-     */
-    
 }

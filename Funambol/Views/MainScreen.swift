@@ -33,12 +33,35 @@ struct MainScreen: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.horizontal, layout.horizontalPadding)
                 .padding(.vertical, layout.verticalPadding)
+                
+                if viewModel.isPuzzleComplete {
+                    restartButton(boardSide: layout.boardSide)
+                }
             }
             .task {
                 await viewModel.loadImage()
             }
             .ignoresSafeArea()
         }
+    }
+    
+    private func restartButton(boardSide: CGFloat) -> some View {
+        VStack{
+            Spacer()
+        HStack {
+            Spacer()
+            Button {
+                viewModel.restartGame()
+            } label: {
+                Image(systemName: "arrow.clockwise")
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(Color.white.opacity(0.10), in: Circle())
+            }
+        }
+        .padding(40)
+        
+    }
     }
     
     private func loadingState(boardSide: CGFloat) -> some View {
@@ -50,7 +73,7 @@ struct MainScreen: View {
         .frame(width: boardSide, height: boardSide)
     }
     
-    func failedState(error: ImageErrors,
+    private func failedState(error: ImageErrors,
                      boardSide: CGFloat) -> some View {
         VStack(spacing: 16) {
             Image(systemName: "exclamationmark.triangle")
