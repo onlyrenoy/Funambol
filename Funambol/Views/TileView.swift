@@ -11,13 +11,27 @@ struct TileView: View {
     var tile: Tile
     let image: UIImage
     let tileSide: CGFloat
+    let isCorrectPosition: Bool
+
+    @State private var correctBorderProgress: CGFloat = 0
+    @State private var correctBorderOpacity: Double = 0
+    @State private var correctBorderAnimationID = 0
     
     var body: some View {
         tileImage
             .frame(width: tileSide, height: tileSide)
             .background(Color.black)
+            .overlay(correctPositionBorder)
             .contentShape(Rectangle())
             .draggable(tile.id.uuidString)
+            .onChange(of: isCorrectPosition) { _, newValue in
+                if newValue {
+                    animateCorrectPositionBorder()
+                } else {
+                    correctBorderProgress = 0
+                    correctBorderOpacity = 0
+                }
+            }
     }
     
     @ViewBuilder
@@ -30,6 +44,35 @@ struct TileView: View {
                 .clipped()
         } else {
             Color.black
+        }
+    }
+
+    private var correctPositionBorder: some View {
+        Rectangle()
+            .trim(from: 0, to: correctBorderProgress)
+            .stroke(Color.white, lineWidth: 3)
+            .opacity(correctBorderOpacity)
+            .padding(1.5)
+    }
+
+    private func animateCorrectPositionBorder() {
+        correctBorderAnimationID += 1
+        let animationID = correctBorderAnimationID
+
+        correctBorderProgress = 0
+        correctBorderOpacity = 1
+
+        withAnimation(.easeOut(duration: 0.45)) {
+            correctBorderProgress = 1
+        }
+
+        withAnimation(.easeOut(duration: 0.25).delay(0.55)) {
+            correctBorderOpacity = 0
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) {
+            guard animationID == correctBorderAnimationID else { return }
+            correctBorderProgress = 0
         }
     }
 }

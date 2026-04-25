@@ -19,10 +19,11 @@ struct BoardView: View {
                            count: Board.grid)
         
         LazyVGrid(columns: colums, spacing: 0) {
-            ForEach(board.tiles) { tile in
+            ForEach(Array(board.tiles.enumerated()), id: \.element.id) { index, tile in
                 TileView(tile: tile,
                          image: image,
-                         tileSide: tileSide)
+                         tileSide: tileSide,
+                         isCorrectPosition: board.isCorrectTilePosition(at: index))
                 .dropDestination(for: String.self) { items, _ in
                     guard let item = items.first, let id = UUID(uuidString: item) else { return false }
                  
