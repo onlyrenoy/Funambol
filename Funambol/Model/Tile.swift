@@ -33,7 +33,7 @@ struct Board: Codable {
         }
     }
     
-    mutating func newGame() -> Board {
+    func newGame() -> Board {
         let boardTiles = Board(tiles: [])
         if tiles.count > 0 {
             var order = Array(0..<tiles.count)
@@ -50,11 +50,12 @@ struct Board: Codable {
         return boardTiles
     }
     
-    mutating func swap(tile: UUID, with targetTile: UUID) {
+    mutating func swap(tile: UUID, with targetTile: UUID) -> Bool {
         guard let tile = tiles.firstIndex(where: {$0.id == tile}),
-              let target = tiles.firstIndex(where: {$0.id == targetTile}) else { return }
+              let target = tiles.firstIndex(where: {$0.id == targetTile}) else { return false }
         
         tiles.swapAt(tile, target)
+        return true
     }
     
 }

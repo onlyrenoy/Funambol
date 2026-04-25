@@ -14,19 +14,11 @@
 			remoteGlobalIDString = 231051F12F9C0C840069CE34;
 			remoteInfo = Funambol;
 		};
-		2310520A2F9C0C860069CE34 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 231051EA2F9C0C840069CE34 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 231051F12F9C0C840069CE34;
-			remoteInfo = Funambol;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		231051F22F9C0C840069CE34 /* Funambol.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Funambol.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		231051FF2F9C0C860069CE34 /* FunambolTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FunambolTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		231052092F9C0C860069CE34 /* FunambolUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FunambolUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -62,13 +54,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		231052062F9C0C860069CE34 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -87,7 +72,6 @@
 			children = (
 				231051F22F9C0C840069CE34 /* Funambol.app */,
 				231051FF2F9C0C860069CE34 /* FunambolTests.xctest */,
-				231052092F9C0C860069CE34 /* FunambolUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -140,29 +124,6 @@
 			productReference = 231051FF2F9C0C860069CE34 /* FunambolTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		231052082F9C0C860069CE34 /* FunambolUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 231052192F9C0C860069CE34 /* Build configuration list for PBXNativeTarget "FunambolUITests" */;
-			buildPhases = (
-				231052052F9C0C860069CE34 /* Sources */,
-				231052062F9C0C860069CE34 /* Frameworks */,
-				231052072F9C0C860069CE34 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				2310520B2F9C0C860069CE34 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				2310520C2F9C0C860069CE34 /* FunambolUITests */,
-			);
-			name = FunambolUITests;
-			packageProductDependencies = (
-			);
-			productName = FunambolUITests;
-			productReference = 231052092F9C0C860069CE34 /* FunambolUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -177,10 +138,6 @@
 						CreatedOnToolsVersion = 26.2;
 					};
 					231051FE2F9C0C860069CE34 = {
-						CreatedOnToolsVersion = 26.2;
-						TestTargetID = 231051F12F9C0C840069CE34;
-					};
-					231052082F9C0C860069CE34 = {
 						CreatedOnToolsVersion = 26.2;
 						TestTargetID = 231051F12F9C0C840069CE34;
 					};
@@ -202,7 +159,6 @@
 			targets = (
 				231051F12F9C0C840069CE34 /* Funambol */,
 				231051FE2F9C0C860069CE34 /* FunambolTests */,
-				231052082F9C0C860069CE34 /* FunambolUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -216,13 +172,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		231051FD2F9C0C860069CE34 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		231052072F9C0C860069CE34 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -246,13 +195,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		231052052F9C0C860069CE34 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -260,11 +202,6 @@
 			isa = PBXTargetDependency;
 			target = 231051F12F9C0C840069CE34 /* Funambol */;
 			targetProxy = 231052002F9C0C860069CE34 /* PBXContainerItemProxy */;
-		};
-		2310520B2F9C0C860069CE34 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 231051F12F9C0C840069CE34 /* Funambol */;
-			targetProxy = 2310520A2F9C0C860069CE34 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -498,46 +435,6 @@
 			};
 			name = Release;
 		};
-		2310521A2F9C0C860069CE34 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = P85LVAQNMV;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Renoy.FunambolUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Funambol;
-			};
-			name = Debug;
-		};
-		2310521B2F9C0C860069CE34 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = P85LVAQNMV;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Renoy.FunambolUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Funambol;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -564,15 +461,6 @@
 			buildConfigurations = (
 				231052172F9C0C860069CE34 /* Debug */,
 				231052182F9C0C860069CE34 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		231052192F9C0C860069CE34 /* Build configuration list for PBXNativeTarget "FunambolUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2310521A2F9C0C860069CE34 /* Debug */,
-				2310521B2F9C0C860069CE34 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

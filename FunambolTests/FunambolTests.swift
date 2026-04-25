@@ -10,27 +10,42 @@ import XCTest
 
 final class FunambolTests: XCTestCase {
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
-    }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
+    var tiles: [Tile] {
+        var tiles: [Tile] = []
+        for tile in 0...8 {
+            tiles.append(Tile(originalIndex: tile))
         }
+        
+        return tiles
     }
-
+    
+    func testBoardHasNineTilesNotSolved() {
+        let board = Board(tiles: tiles).newGame()
+        
+        XCTAssertEqual(board.tiles.count, 9)
+        XCTAssertFalse(board.isSolved)
+    }
+    
+    
+    
+    func testBoardHasNineTilesIsSolved() {
+        var board = Board(tiles: tiles).newGame()
+        
+        board.tiles = tiles
+        
+        XCTAssertEqual(board.tiles.count, 9)
+        XCTAssertTrue(board.isSolved)
+    }
+    
+    func testSwapTwoTiles() {
+        var board = Board(tiles: tiles).newGame()
+        
+        let sourceTile = board.tiles[0].id
+        let targerTile = board.tiles[8].id
+        
+        let didSwap = board.swap(tile: sourceTile, with: targerTile)
+        
+        XCTAssertTrue(didSwap)
+        XCTAssertFalse(board.isSolved)
+    }
 }
