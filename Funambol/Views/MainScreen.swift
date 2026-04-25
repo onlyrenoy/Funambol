@@ -88,7 +88,7 @@ struct MainScreen: View {
                 .font(.largeTitle)
                 .foregroundStyle(.yellow)
 
-            Text(error.localizedDescription)
+            Text(error.errorDescription ?? "")
                 .font(.callout)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white)

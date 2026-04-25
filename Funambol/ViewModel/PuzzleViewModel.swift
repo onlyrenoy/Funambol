@@ -35,7 +35,8 @@ final class PuzzleViewModel {
     
     var isPuzzleComplete = false
     
-    init(board: Board = .newGame(), imageLoader: ImageLoader = BaseImageLoader()) {
+    init(board: Board = .newGame(),
+         imageLoader: ImageLoader = BaseImageLoader()) {
         self.board = board
         self.imageLoader = imageLoader
     }
@@ -45,10 +46,12 @@ final class PuzzleViewModel {
         do {
             let result = try await imageLoader.loadImage()
             state = .content(result.image)
+        } catch let error as ImageErrors {
+            state = .error(error)
         } catch {
-//            state = .error(error as ImageErrors)
-            fatalError()
+            state = .error(.requestFailed)
         }
+        
     }
     
     func swapTile(source: UUID, target: UUID) {

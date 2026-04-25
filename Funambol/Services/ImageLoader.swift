@@ -27,12 +27,8 @@ struct BaseImageLoader: ImageLoader {
     }
     
     func loadImage() async throws -> LoadedImage {
-        do {
-            let image = try await loadRemoteImage()
-            return LoadedImage(image: image)
-        } catch let error as ImageErrors {
-            throw error
-        }
+        let image = try await loadRemoteImage()
+        return LoadedImage(image: image)
     }
     
     func loadRemoteImage() async throws -> UIImage {
@@ -67,4 +63,17 @@ enum ImageErrors: Error {
     case badResponse
     case statusCode
     case invalidImageData
+    
+    var errorDescription: String? {
+        switch self {
+        case .requestFailed:
+            return "Unable to load the image."
+        case .badResponse:
+            return "invalid response."
+        case .statusCode:
+            return "The image request failed."
+        case .invalidImageData:
+            return "invalid image."
+        }
+    }
 }

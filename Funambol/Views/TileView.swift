@@ -27,6 +27,7 @@ struct TileView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: tileSide, height: tileSide)
+                .clipped()
         } else {
             Color.black
         }
@@ -39,9 +40,11 @@ extension UIImage {
             return nil
         }
 
-        let side = min(cgImage.width, cgImage.height)
+        let rawSide = min(cgImage.width, cgImage.height)
+        let side = (rawSide / gridSize) * gridSize
         let originX = (cgImage.width - side) / 2
         let originY = (cgImage.height - side) / 2
+
 
         let row = index / gridSize
         let column = index % gridSize

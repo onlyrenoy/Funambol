@@ -5,7 +5,7 @@
 //  Created by Renoy Chowdhury on 24/04/26.
 //
 
-import Foundation
+import SwiftUI
 
 struct Tile: Identifiable, Codable {
     let id: UUID
