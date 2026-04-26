@@ -16,15 +16,6 @@ final class PuzzleViewModel {
         case loading
         case content(UIImage)
         case error(ImageErrors)
-
-        var canStartLoading: Bool {
-            switch self {
-            case .idle, .error:
-                return true
-            case .loading, .content:
-                return false
-            }
-        }
     }
     
     var board: Board
