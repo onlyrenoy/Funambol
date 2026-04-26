@@ -15,7 +15,8 @@ struct BoardView: View {
     
     var body: some View {
         let tileSide = boardSide / CGFloat(Board.grid)
-        let colums = Array(repeating: GridItem(.fixed(tileSide), spacing: 0),
+        let colums = Array(repeating: GridItem(.fixed(tileSide),
+                                               spacing: 0),
                            count: Board.grid)
         
         LazyVGrid(columns: colums, spacing: 0) {
@@ -25,7 +26,8 @@ struct BoardView: View {
                          tileSide: tileSide,
                          isCorrectPosition: board.isCorrectTilePosition(at: index))
                 .dropDestination(for: String.self) { items, _ in
-                    guard let item = items.first, let id = UUID(uuidString: item) else { return false }
+                    guard let item = items.first,
+                          let id = UUID(uuidString: item) else { return false }
                  
                     onSwap(id, tile.id)
                     return true

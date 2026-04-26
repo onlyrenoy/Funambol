@@ -54,8 +54,6 @@ struct BaseImageLoader: ImageLoader {
         
         return image
     }
-    
-    
 }
 
 enum ImageErrors: Error {
