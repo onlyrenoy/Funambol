@@ -10,7 +10,6 @@ import UIKit
 struct TileView: View {
     var tile: Tile
     let image: UIImage
-    let tileSide: CGFloat
     let isCorrectPosition: Bool
 
     @State private var correctBorderProgress: CGFloat = 0
@@ -18,20 +17,23 @@ struct TileView: View {
     @State private var correctBorderAnimationID = 0
     
     var body: some View {
-        tileImage
-            .frame(width: tileSide, height: tileSide)
-            .background(Color.black)
-            .overlay(correctPositionBorder)
-            .contentShape(Rectangle())
-            .draggable(tile.id.uuidString)
-            .onChange(of: isCorrectPosition) { _, newValue in
-                if newValue {
-                    animateCorrectPositionBorder()
-                } else {
-                    correctBorderProgress = 0
-                    correctBorderOpacity = 0
-                }
+        ZStack {
+            tileImage
+                .clipped()
+        }
+        .background(Color.black)
+        .overlay(correctPositionBorder)
+        .contentShape(Rectangle())
+        .draggable(tile.id.uuidString)
+        .onChange(of: isCorrectPosition) { _, newValue in
+            if newValue {
+                animateCorrectPositionBorder()
+            } else {
+                correctBorderProgress = 0
+                correctBorderOpacity = 0
             }
+        }
+        .aspectRatio(1, contentMode: .fit)
     }
     
     @ViewBuilder
@@ -39,9 +41,7 @@ struct TileView: View {
         if let slice = image.puzzleSlice(at: tile.originalIndex, gridSize: 3) {
             Image(uiImage: slice)
                 .resizable()
-                .scaledToFit()
-                .frame(width: tileSide, height: tileSide)
-                .clipped()
+                .scaledToFill()
         } else {
             Color.black
         }
